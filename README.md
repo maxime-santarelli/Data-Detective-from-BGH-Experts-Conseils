@@ -11,7 +11,7 @@ Défi de BGH Experts & Conseils pour la Nuit de l’Info 2026. Data Detective ex
 2. Cliquer sur **Rejouer le cas**, puis **Simuler un doublon**. Les lignes 1 et 5 ont les mêmes champs. La copie contient **5 archives** et l’estimation après suppression du doublon est de **4**.
 3. Cliquer sur **Examiner l’anomalie**, saisir le motif, puis **Accepter la correction** ou **Laisser à vérifier**. Le journal conserve la décision, le motif et les compteurs. Une acceptation ramène la copie à 4. Une mise en attente la laisse à 5.
 
-**Restaurer le résultat initial** permet de rejouer le cas. La version autonome part du catalogue de démonstration complet, de **17 à 18**, avec un retour estimé à **17**.
+**Restaurer le résultat initial** permet de rejouer le cas. Dans la démo autonome, cliquer sur **Vérifier ce résultat**. Le catalogue complet contient **17 archives**. La simulation affiche **18 archives**, avec un retour estimé à **17**.
 
 ## Preuves en trois captures
 
@@ -45,6 +45,20 @@ python data-detective/server.py
 
 Ouvrir [Data Detective en local](http://127.0.0.1:8080/detective/). Le journal et sa clé sont créés dans `data-detective/private/`.
 
+## Maintenance
+
+| Pour modifier | Fichier |
+| --- | --- |
+| Règles de contrôle utilisées dans le navigateur et par l’API hébergée | [engine.js](data-detective/static/engine.js) |
+| Simulation, correction et décision sur l’instantané | [workflow.js](data-detective/static/workflow.js) |
+| Présentation des preuves et du journal | [report-view.js](data-detective/static/report-view.js), [journal-view.js](data-detective/static/journal-view.js) |
+| Actions de l’interface et sélection du mode d’exécution | [ui.js](data-detective/static/ui.js) |
+| Serveur Python de démonstration et journal local | [server.py](data-detective/server.py), [audit.py](data-detective/audit.py) |
+| Fonction hébergée et schéma du journal | [data-detective/hosted](data-detective/hosted) |
+| Fichiers statiques publics inclus dans la distribution | [public_files.py](data-detective/public_files.py) |
+
+Ce dépôt contient la source du module. Pour mettre à jour le musée après une modification, suivre les [commandes de synchronisation](https://github.com/maxime-santarelli/Defi-de-la-Nuit-de-l-info-2026#maintenance).
+
 ## Construire la version Pages
 
 Depuis la racine, fournir un nouveau dossier de sortie.
@@ -53,7 +67,7 @@ Depuis la racine, fournir un nouveau dossier de sortie.
 python data-detective/build_pages.py detective ../data-detective-pages
 ```
 
-Le dossier obtenu est la version statique à publier depuis la racine de la branche `gh-pages`. Le dépôt source et cette version peuvent être vérifiés avec les commandes suivantes.
+Le dossier obtenu est la version statique à publier depuis la racine de la branche `gh-pages`. Les commandes suivantes vérifient les règles communes et le serveur Python local.
 
 ```sh
 node --test data-detective/tests/engine.test.js
